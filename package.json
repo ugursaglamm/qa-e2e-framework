@@ -1,0 +1,22 @@
+{
+  "name": "qa-e2e-framework",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript E2E test framework demo (Page Object Model, fixtures, CI)",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ugursaglamm/qa-e2e-framework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ugursaglamm/qa-e2e-framework/issues"
+  },
+  "homepage": "https://github.com/ugursaglamm/qa-e2e-framework#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
