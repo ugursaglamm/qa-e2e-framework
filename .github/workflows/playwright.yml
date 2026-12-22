@@ -19,6 +19,9 @@ jobs:
       run: npx playwright install --with-deps
     - name: Run Playwright tests
       run: npx playwright test
+    - name: Quality metrics
+      if: ${{ !cancelled() }}
+      run: npm run metrics
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
