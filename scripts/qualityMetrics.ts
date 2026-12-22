@@ -85,7 +85,10 @@ export function computeRunMetrics(runs: ActionsRun[]): RunMetrics {
 
   return {
     runs: finished.length,
-    successRate: finished.length === 0 ? 0 : finished.filter((r) => r.conclusion === 'success').length / finished.length,
+    successRate:
+      finished.length === 0
+        ? 0
+        : finished.filter((r) => r.conclusion === 'success').length / finished.length,
     medianMinutes: percentile(minutes, 0.5),
     p95Minutes: percentile(minutes, 0.95),
   };
@@ -111,7 +114,8 @@ export function evaluate(m: TestMetrics, t = THRESHOLDS): string[] {
 function main(argv: string[]): number {
   const runsIdx = argv.indexOf('--runs');
   const runsFile = runsIdx >= 0 ? argv[runsIdx + 1] : undefined;
-  const reportFile = argv.find((a, i) => !a.startsWith('--') && i !== runsIdx + 1) ?? 'test-results/results.json';
+  const reportFile =
+    argv.find((a, i) => !a.startsWith('--') && i !== runsIdx + 1) ?? 'test-results/results.json';
 
   const metrics = computeTestMetrics(JSON.parse(readFileSync(reportFile, 'utf8')));
   console.log(

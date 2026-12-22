@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { computeRunMetrics, computeTestMetrics, evaluate, type PlaywrightReport } from './qualityMetrics';
+import {
+  computeRunMetrics,
+  computeTestMetrics,
+  evaluate,
+  type PlaywrightReport,
+} from './qualityMetrics';
 
-const report = (statuses: Array<'expected' | 'unexpected' | 'flaky' | 'skipped'>, durationMs = 60000): PlaywrightReport => ({
+const report = (
+  statuses: Array<'expected' | 'unexpected' | 'flaky' | 'skipped'>,
+  durationMs = 60000,
+): PlaywrightReport => ({
   // İç içe suite'ler gerçek rapordaki yapıyı taklit eder (dosya > describe > spec).
   suites: [{ suites: [{ specs: statuses.map((status) => ({ tests: [{ status }] })) }] }],
   stats: { duration: durationMs },
@@ -52,7 +60,12 @@ describe('computeRunMetrics', () => {
   });
 
   it('koşu yoksa sıfır döner', () => {
-    expect(computeRunMetrics([])).toEqual({ runs: 0, successRate: 0, medianMinutes: 0, p95Minutes: 0 });
+    expect(computeRunMetrics([])).toEqual({
+      runs: 0,
+      successRate: 0,
+      medianMinutes: 0,
+      p95Minutes: 0,
+    });
   });
 });
 

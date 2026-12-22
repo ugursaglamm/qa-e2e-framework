@@ -24,10 +24,10 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [['html'], ['json', { outputFile: 'test-results/results.json' }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-use: {
-  baseURL: 'https://www.saucedemo.com',
-  trace: 'on-first-retry',
-},
+  use: {
+    baseURL: 'https://www.saucedemo.com',
+    trace: 'on-first-retry',
+  },
 
   /* Configure projects for major browsers */
   projects: [
